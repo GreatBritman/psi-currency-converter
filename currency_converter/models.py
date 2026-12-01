@@ -5,7 +5,7 @@ from decimal import Decimal
 from .errors import UnknownCurrency
 
 BASE_CURRENCY = "MDL"
-BASE_NAME = "Moldovan Leu"
+BASE_NAME = "Молдавский Лей"
 SOURCE_NAME = "Национальный банк Молдовы"
 
 

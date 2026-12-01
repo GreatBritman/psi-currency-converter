@@ -6,7 +6,7 @@ import urllib.request
 
 from .errors import BadResponse, NoRates, SourceUnavailable
 
-URL = "https://www.bnm.md/en/official_exchange_rates?get_xml=1&date={:%d.%m.%Y}"
+URL = "https://www.bnm.md/ru/official_exchange_rates?get_xml=1&date={:%d.%m.%Y}"
 TIMEOUT_SECONDS = 10
 MAX_BYTES = 1_000_000
 
