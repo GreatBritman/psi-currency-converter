@@ -1,15 +1,15 @@
 # Contract: XML НБМ
 
-`GET https://www.bnm.md/en/official_exchange_rates?get_xml=1&date=DD.MM.YYYY`
+`GET https://www.bnm.md/ru/official_exchange_rates?get_xml=1&date=DD.MM.YYYY`
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
-<ValCurs Date="01.12.2026" name="Official exchange rate">
+<ValCurs Date="01.12.2026" name="Обменные ставки">
   <Valute ID="47">
     <NumCode>978</NumCode>
     <CharCode>EUR</CharCode>
     <Nominal>1</Nominal>
-    <Name>Euro</Name>
+    <Name>Евро</Name>
     <Value>20.1512</Value>
   </Valute>
 </ValCurs>
