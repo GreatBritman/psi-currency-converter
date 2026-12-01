@@ -37,7 +37,7 @@ class App(ctk.CTk):
         self.resizable(False, False)
         self._build()
         self.load()
-        self.after(POLL_MS, self._poll)
+        self._timer = self.after(POLL_MS, self._poll)
 
     # --- построение окна --------------------------------------------------
 
@@ -118,7 +118,11 @@ class App(ctk.CTk):
             job, day, answer = self._answers.get()
             if job == self._job:  # ответы на прежние запросы не применяются
                 self._apply(day, answer)
-        self.after(POLL_MS, self._poll)
+        self._timer = self.after(POLL_MS, self._poll)
+
+    def destroy(self):
+        self.after_cancel(self._timer)
+        super().destroy()
 
     def _apply(self, day, answer):
         if isinstance(answer, SourceError):
@@ -150,15 +154,22 @@ class App(ctk.CTk):
     def _show_table(self, table, requested):
         self._table = table
         self._requested = requested
+        missing = []
         for menu, default in ((self.source, "EUR"), (self.target, BASE_CURRENCY)):
             menu.configure(values=[self._label(c) for c in table.currencies])
             code = self._code(menu) or default
             if code in table.currencies:
                 menu.set(self._label(code))
+            else:
+                missing.append(code)
+                menu.set(PLACEHOLDER)
         self.info.configure(
             text=f"Курс на {table.date:%d.%m.%Y}. Источник: {table.source}")
         note = self._note(table, requested)
-        self._say(note, NOTICE if note else NORMAL)
+        if missing:
+            note += (f" Нет курса {', '.join(missing)} на эту дату, "
+                     "выберите другую валюту.")
+        self._say(note.strip(), NOTICE if note else NORMAL)
         self._refresh()
 
     @staticmethod
