@@ -34,6 +34,8 @@ class RateService:
                 return self._get(day - timedelta(days=back))
             except NoRates:
                 continue
+            except OverflowError:  # раньше 01.01.0001 дат нет
+                break
         raise NoRates(
             f"На {day:%d.%m.%Y} и {MAX_LOOKBACK_DAYS} дней до этой даты курса нет.")
 

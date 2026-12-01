@@ -97,5 +97,10 @@ def test_no_network_is_not_retried_on_other_dates(service, source):
     assert source.calls == [SUNDAY]
 
 
+def test_first_possible_date_does_not_overflow(service):
+    with pytest.raises(NoRates):
+        service.load(date(1, 1, 3))
+
+
 def test_no_cache(service):
     assert service.cached() is None
